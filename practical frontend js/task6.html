@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Apply Discount Code</title>
+
+<style>
+body{
+  font-family: Arial;
+  padding:20px;
+}
+.container{
+  max-width:400px;
+  border:1px solid #ccc;
+  padding:20px;
+}
+label{
+  display:block;
+  margin-top:10px;
+}
+input{
+  width:100%;
+  padding:8px;
+  margin-top:5px;
+}
+button{
+  margin-top:10px;
+  padding:10px;
+  width:100%;
+}
+.total{
+  font-weight:bold;
+  margin-top:15px;
+}
+.success{
+  color:green;
+}
+.error{
+  color:red;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Task 6: Apply Discount Code</h1>
+
+<div class="container">
+
+  <!-- TOTAL PRICE -->
+  <p class="total">
+    Original Total: ₹<span id="originalTotal">1000</span>
+  </p>
+
+  <p class="total">
+    Final Total: ₹<span id="finalTotal">1000</span>
+  </p>
+
+  <!-- DISCOUNT CODE -->
+  <label>Discount Code</label>
+  <input type="text" id="discountCode" placeholder="Enter discount code">
+
+  <button onclick="applyDiscount()">Apply Code</button>
+
+  <!-- MESSAGE -->
+  <p id="message"></p>
+
+</div>
+
+<script>
+let totalPrice = 1000;
+let validCode = "SAVE10";
+
+function applyDiscount(){
+
+  let code = document.getElementById("discountCode").value;
+  let message = document.getElementById("message");
+
+  if(code === validCode){
+    let discount = totalPrice * 0.10;
+    let finalPrice = totalPrice - discount;
+
+    document.getElementById("finalTotal").innerText = finalPrice;
+    message.innerText = "Discount applied successfully! 10% off";
+    message.className = "success";
+  }else{
+    document.getElementById("finalTotal").innerText = totalPrice;
+    message.innerText = "Invalid discount code";
+    message.className = "error";
+  }
+}
+</script>
+
+</body>
+</html>

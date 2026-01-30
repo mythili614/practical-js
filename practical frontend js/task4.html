@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Filter by Price</title>
+
+<style>
+body{
+  font-family: Arial;
+  padding:20px;
+}
+h1,h2{
+  margin-bottom:10px;
+}
+.filter, .products{
+  border:1px solid #ccc;
+  padding:15px;
+  margin-bottom:30px;
+}
+.product{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+input{
+  width:120px;
+  padding:5px;
+}
+button{
+  padding:6px 12px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Task 4: Product Filter by Price Range</h1>
+
+<!-- FILTER SECTION -->
+<section class="filter">
+  <h2>Filter Products</h2>
+
+  <label>Min Price:</label>
+  <input type="number" id="minPrice" placeholder="Minimum price">
+
+  <label>Max Price:</label>
+  <input type="number" id="maxPrice" placeholder="Maximum price">
+
+  <button onclick="filterProducts()">Apply Filter</button>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="products">
+  <h2>Products</h2>
+  <div id="productList"></div>
+</section>
+
+<script>
+let products = [
+  { name: "Mobile", price: 10000 },
+  { name: "Laptop", price: 50000 },
+  { name: "Headphones", price: 2000 },
+  { name: "Smart Watch", price: 8000 },
+  { name: "Tablet", price: 20000 }
+];
+
+// DISPLAY PRODUCTS
+function displayProducts(list){
+  let productDiv = document.getElementById("productList");
+  productDiv.innerHTML = "";
+
+  list.forEach(item => {
+    productDiv.innerHTML += `
+      <div class="product">
+        <span>${item.name}</span>
+        <span>₹${item.price}</span>
+      </div>
+    `;
+  });
+}
+
+// FILTER LOGIC
+function filterProducts(){
+  let min = document.getElementById("minPrice").value;
+  let max = document.getElementById("maxPrice").value;
+
+  let filtered = products.filter(p => {
+    return (!min || p.price >= min) &&
+           (!max || p.price <= max);
+  });
+
+  displayProducts(filtered);
+}
+
+// INITIAL LOAD
+displayProducts(products);
+</script>
+
+</body>
+</html>

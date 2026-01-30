@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Language Toggle</title>
+  <style>
+    button {
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 data-key="title">Welcome to Our Store</h2>
+  <p data-key="description">Buy the best products at low prices.</p>
+
+  <button onclick="setLanguage('en')">English</button>
+  <button onclick="setLanguage('es')">Spanish</button>
+  <button onclick="setLanguage('fr')">French</button>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Welcome to Our Store",
+        description: "Buy the best products at low prices."
+      },
+      es: {
+        title: "Bienvenido a Nuestra Tienda",
+        description: "Compra los mejores productos a precios bajos."
+      },
+      fr: {
+        title: "Bienvenue dans Notre Boutique",
+        description: "Achetez les meilleurs produits à bas prix."
+      }
+    };
+
+    function setLanguage(lang) {
+      document.querySelectorAll("[data-key]").forEach(el => {
+        const key = el.getAttribute("data-key");
+        el.innerText = translations[lang][key];
+      });
+    }
+  </script>
+
+</body>
+</html>

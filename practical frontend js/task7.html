@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Rating System</title>
+  <style>
+    .stars {
+      font-size: 30px;
+      cursor: pointer;
+      color: gray;
+    }
+    .stars.active {
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🎧 Wireless Headphones</h2>
+
+  <div id="starContainer">
+    <span class="stars" data-value="1">★</span>
+    <span class="stars" data-value="2">★</span>
+    <span class="stars" data-value="3">★</span>
+    <span class="stars" data-value="4">★</span>
+    <span class="stars" data-value="5">★</span>
+  </div>
+
+  <p>Average Rating: <span id="avgRating">0</span> ⭐</p>
+
+  <script>
+    const stars = document.querySelectorAll(".stars");
+    let totalRating = 0;
+    let totalUsers = 0;
+
+    stars.forEach(star => {
+      star.addEventListener("click", () => {
+        const rating = star.getAttribute("data-value");
+
+        // Highlight stars
+        stars.forEach(s => s.classList.remove("active"));
+        for (let i = 0; i < rating; i++) {
+          stars[i].classList.add("active");
+        }
+
+        // Calculate average rating
+        totalRating += Number(rating);
+        totalUsers++;
+
+        const average = (totalRating / totalUsers).toFixed(1);
+        document.getElementById("avgRating").innerText = average;
+      });
+    });
+  </script>
+
+</body>
+</html>

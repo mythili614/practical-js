@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multi Step Checkout</title>
+  <style>
+    .step {
+      display: none;
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin: 10px 0;
+    }
+    .step.active {
+      display: block;
+    }
+    button {
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🛒 Checkout Process</h2>
+
+  <!-- STEP 1 -->
+  <div class="step active">
+    <h3>📍 Address</h3>
+    <input type="text" placeholder="Enter Address" id="address"><br><br>
+    <button onclick="nextStep()">Next</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step">
+    <h3>💳 Payment</h3>
+    <input type="text" placeholder="Card Number"><br><br>
+    <button onclick="prevStep()">Previous</button>
+    <button onclick="nextStep()">Next</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step">
+    <h3>🧾 Review Order</h3>
+    <p>Product: Headphones</p>
+    <p>Price: ₹2000</p>
+    <p><b>Total: ₹2000</b></p>
+    <button onclick="prevStep()">Previous</button>
+    <button onclick="confirmOrder()">Confirm Order</button>
+  </div>
+
+  <script>
+    let currentStep = 0;
+    const steps = document.querySelectorAll(".step");
+
+    function showStep(index) {
+      steps.forEach(step => step.classList.remove("active"));
+      steps[index].classList.add("active");
+    }
+
+    function nextStep() {
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        showStep(currentStep);
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    }
+
+    function confirmOrder() {
+      alert("Order Placed Successfully 🎉");
+    }
+  </script>
+
+</body>
+</html>

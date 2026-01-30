@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive Class Calendar</title>
+  <style>
+    body {
+      font-family: Arial;
+    }
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      max-width: 500px;
+    }
+    .day {
+      border: 1px solid #ccc;
+      padding: 10px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .lecture {
+      background-color: #cce5ff;
+    }
+    .exam {
+      background-color: #f8d7da;
+    }
+    .office {
+      background-color: #d4edda;
+    }
+    .details {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📅 Class Schedule Calendar</h2>
+
+  <div class="calendar" id="calendar"></div>
+
+  <div class="details" id="details">
+    <b>Click a date to see details</b>
+  </div>
+
+  <script>
+    const events = {
+      5: { title: "Math Lecture", type: "lecture", time: "10:00 AM" },
+      12: { title: "Physics Exam", type: "exam", time: "9:00 AM" },
+      18: { title: "Office Hours", type: "office", time: "2:00 PM" }
+    };
+
+    const calendar = document.getElementById("calendar");
+    const details = document.getElementById("details");
+
+    for (let day = 1; day <= 30; day++) {
+      const div = document.createElement("div");
+      div.className = "day";
+      div.innerText = day;
+
+      if (events[day]) {
+        div.classList.add(events[day].type);
+      }
+
+      div.onclick = () => {
+        if (events[day]) {
+          details.innerHTML = `
+            <h3>${events[day].title}</h3>
+            <p>Type: ${events[day].type}</p>
+            <p>Time: ${events[day].time}</p>
+          `;
+        } else {
+          details.innerHTML = `<p>No events on this day</p>`;
+        }
+      };
+
+      calendar.appendChild(div);
+    }
+  </script>
+
+</body>
+</html>
